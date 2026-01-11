@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+
+<head>
+
+    <title>Home page</title>
+
+<style>
+/*header*/
+* {
+  margin: 0;
+  padding: 0;
+}
+body {
+  font-family: sans-serif;
+}
+header {
+ background:rgb(155, 25, 25);
+}
+.navbar {
+  display: flex;
+  justify-content:space-between;
+  align-items: center;
+  padding: 15px 30px;
+
+}
+.logo { 
+   color:rgb(255, 255, 255);
+   font-size: 40px;
+   font-weight: 700;
+}
+.nav-links {
+  list-style: none;
+ 
+  display: flex;
+  gap: 15px;
+}
+
+.nav-links a {
+  text-decoration: none;
+   color: rgb(255, 242, 218);
+  font-weight: bolder;
+
+}
+.nav-links a:hover{
+  color: rgb(191, 191, 191);
+}
+
+footer {
+  background:rgb(155, 25, 25);
+  color:white;
+  text-align: center;
+  padding: 10px;
+  font-size: 15px;
+  /* position: sticky;
+  bottom: 0; */
+  width: 100%;
+}
+
+
+.firstline{
+  margin-top: 1rem;
+   text-align: center;
+   background-color: rgb(102, 242, 97);
+   border-radius: 10px;
+   padding:10px  5px;
+   margin-right: 100px;
+   margin-left: 100px;
+   box-shadow: 0 4px 25px rgba(0, 0, 0, 0.1);
+}
+.firstline:hover{
+  background-color: rgb(72, 255, 66);
+}
+body{
+  background-color: antiquewhite;
+  overflow-x: hidden;
+}
+
+/*body part*/
+.container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px;
+}
+
+.food-image {
+  max-width: 50%;
+  height: auto;
+  border-radius: 10px;
+}
+
+.text-box {
+  max-width: 45%;
+  padding-left: 20px;
+  font-family: Arial, sans-serif;
+  color: #333;
+}
+
+.text-box h2 {
+  font-size: 24px;
+  margin-bottom: 10px;
+}
+
+.text-box p {
+  font-size: 16px;
+  line-height: 1.5;
+}
+.preservation {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px;
+}
+image{
+  margin-left: 50px;
+}
+span{
+  color: yellow;
+}
+
+/*table css*/
+table,th,td{
+    background-color: white;
+    border-collapse: collapse;
+    width: 80%;
+    margin: auto;
+    text-align: center;
+    border-bottom: 2px solid rgb(71, 234, 65);
+    
+}
+table{
+  margin-top: 20px;
+  margin-bottom: 20px;
+}
+
+th{
+  color: white;
+  background-color:rgb(71, 234, 65) ;
+}
+.need{
+  padding: 10px;
+}
+td:hover{
+ 
+  color: rgb(71, 234, 65);
+}
+
+</style>
+
+
+</head>
+
+<body>
+
+<header>
+<nav class="navbar">
+      <div class="logo"> NUTRI<span>STORE</span></div>
+      <ul class="nav-links" >
+
+        <li><a href="home page.html">Home</a></li>
+        <li><a href="Preservation process.html"> Preservation</a></li>
+        <li><a href="Nutrition.html">Nutrition</a></li>
+        <li><a href="Survey.html">Shelf-Life</a></li>
+        <li><a href="form.html">Survey</a></li>
+      </ul>
+</nav>
+</header>
+
+<h3 class="firstline">Learn how to store food safely and eat healthier every day.</h3>
+
+
+
+
+<div class="container">
+  <img src="C:\Users\Sourav\OneDrive\Desktop\project\images\fruits 2.jpg" alt="Food Image" class="food-image" width="500px">
+ 
+  <div class="text-box">
+    <h2>Eat good, stay healthy</h2>
+    <p> Our page provides clear guidance on food preservation methods, essential nutrition information, and traditional food practices. It is designed to help users store food safely, reduce waste, and make informed dietary choices with ease.</p>
+  </div>
+</div>
+
+
+<div class="preservation">
+  <img src="C:\Users\Sourav\OneDrive\Desktop\project\images\preservation type .jpg" alt="Food Image" class="preservation" width="500px">
+  <div class="text-box">
+    <h2>Extend life, protect taste.
+</h2>
+  <p>Discover reliable preservation techniques that keep food safe, extend shelf life, and maintain quality with minimal effort.</p>
+  </div>
+</div>
+
+
+<!-- table -->
+
+  <h1>Food & Nutrition Table:</h1>
+  
+  <table >
+    <caption><h3>Nutritional values by food item (per 100g)</h3></caption>
+    <thead>
+      <tr>
+        <th>Food Item</th>
+        <th>Calories</th>
+        <th class="need">Protein (g)</th>
+        <th class="need">Carbs (g)</th>
+        <th class="need">Fat (g)</th>
+        <th class="need">Key Nutrients</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Apple</td>
+        <td>52</td>
+        <td class="need">0.3</td>
+        <td class="need">14</td>
+        <td class="need">0.2</td>
+        <td class="need">Vitamin C, Fiber</td>
+      </tr>
+      <tr>
+        <td>Banana</td>
+        <td>89</td>
+        <td>1.1</td>
+        <td>23</td>
+        <td class="need">0.3</td>
+        <td class="need">Potassium, Vitamin B6</td>
+      </tr>
+      <tr>
+        <td>Rice (White)</td>
+        <td>130</td>
+        <td>2.7</td>
+        <td>28</td>
+        <td class="need">0.3</td>
+        <td class="need">Iron, Magnesium</td>
+      </tr>
+      <tr>
+        <td>Chicken Breast</td>
+        <td>165</td>
+        <td class="need">31</td>
+        <td class="need">0</td>
+        <td class="need">3.6</td>
+        <td class="need">Protein, Vitamin B12</td>
+      </tr>
+      <tr>
+        <td>Almonds</td>
+        <td>579</td>
+        <td class="need">21</td>
+        <td class="need">22</td>
+        <td class="need">50</td>
+        <td class="need">Vitamin E, Magnesium</td>
+      </tr>
+      <tr>
+        <td>Spinach</td>
+        <td>23</td>
+        <td class="need">2.9</td>
+        <td class="need">3.6</td>
+        <td class="need">0.4</td>
+        <td class="need">Iron, Vitamin K</td>
+      </tr>
+    </tbody>
+  </table>
+
+
+
+<footer>
+    <p> CSM Project | Designed by sourav, rony, farha, salman </p>
+  </footer>
+    
+</body>
+</html>

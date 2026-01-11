@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>User Details & Food Interest Form</title>
+<style>
+  * {
+    margin: 0;
+    padding: 0;
+  }
+    header {
+ background:rgb(155, 25, 25);
+}
+.navbar {
+  display: flex;
+  justify-content:space-between;
+  align-items: center;
+  padding: 15px 30px;
+  font-family: sans-serif;
+
+}
+.logo { 
+   color:rgb(255, 255, 255);
+   font-size: 40px;
+   font-weight: 700;
+   span {
+    color:yellow;
+   }
+}
+.nav-links {
+  list-style: none;
+ 
+  display: flex;
+  gap: 15px;
+}
+
+.nav-links a {
+  text-decoration: none;
+   color: rgb(255, 242, 218);
+  font-weight: bolder;
+
+}
+.nav-links a:hover{
+  color: rgb(191, 191, 191);
+}
+
+footer {
+  background:rgb(155, 25, 25);
+  color:white;
+  text-align: center;
+  padding: 10px;
+  font-size: 15px;
+  /* position: sticky;
+  bottom: 0; */
+  width: 100%;
+}
+
+/*form*/
+ .form{
+  font-size: 20px;
+    background-color: rgb(222, 232, 169);
+    border-radius: 50px;
+    padding: 20px;
+    border: 2px, solid, black;
+    margin-top: 50px;
+    margin-left: 100px;
+    margin-right: 200px;
+    margin-bottom: 20px;
+ }
+
+h2{
+    text-align: center;
+}
+body{
+    overflow-x: hidden;
+    background-color: antiquewhite;
+    
+}
+.under-part{ 
+ padding-left: 40px;
+}
+</style>
+
+</head>
+<body>
+    <header>
+<nav class="navbar">
+      <div class="logo"> NUTRI<span>STORE</span></div>
+      <ul class="nav-links" >
+
+        <li><a href="home page.html">Home</a></li>
+        <li><a href="Preservation process.html"> Preservation</a></li>
+        <li><a href="Nutrition.html">Nutrition</a></li>
+        <li><a href="Survey.html">Shelf-Life</a></li>
+        <li><a href="form.html">Survey</a></li>
+      </ul>
+</nav>
+</header>
+
+
+<div class="form">
+  <form action="https://formspree.io/f/mreezveq">
+     <h2>User Details</h2>
+
+     <div class="under-part"> 
+      <label>Full Name:</label><br>
+      <input type="text" name="fullname"><br><br>
+
+      <label>Age:</label><br>
+      <input type="number" name="age"><br><br>
+
+      <label>Gender:</label><br>
+      <select name="gender">
+      <option>Male</option>
+      <option>Female</option>
+      <option>Other</option>
+    </select><br><br>
+
+    <label>Email:</label><br>
+    <input type="email" name="email"><br><br>
+
+    <label>Phone:</label><br>
+    <input type="tel" name="phone"><br><br>
+    </div> 
+
+    <h2>Food Interests</h2>
+   
+     <div class="under-part"> 
+      <label>Favorite Cuisine:</label><br>
+      <input type="text" name="cuisine"><br><br>
+
+      <label>Preferred Meal Type:</label><br>
+      <select name="meal">
+      <option>Breakfast</option>
+      <option>Lunch</option>
+      <option>Dinner</option>
+      <option>Snacks</option>
+    </select><br><br>
+
+    <label>Dietary Preference:</label><br>
+    <select name="diet">
+      <option>Vegetarian</option>
+      <option>Vegan</option>
+      <option>Non-Vegetarian</option>
+      <option>Gluten-Free</option>
+    </select><br><br>
+
+    <label>Favorite Dishes:</label><br>
+    <textarea name="dishes"></textarea><br><br>
+
+    <label>Food Allergies:</label><br>
+    <textarea name="allergies"></textarea><br><br>
+
+    <label>How often do you eat out?</label><br>
+    <select name="eatout">
+      <option>Rarely</option>
+      <option>Sometimes</option>
+      <option>Often</option>
+    </select><br><br>
+
+    <label>Do you enjoy cooking?</label><br>
+    <input type="radio" name="cooking" value="Yes"> Yes
+    <input type="radio" name="cooking" value="No"> No<br><br>
+
+    <input type="submit" value="Submit">
+  </div>
+ </form>
+
+
+  </div>
+
+  <footer>
+    <p> CSM Project | Designed by sourav, rony, farha, salman </p>
+  </footer>
+    
+</body>
+</html>

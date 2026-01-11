@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Shelf-Life Predictor</title>
+
+    <!-- ==== SIMPLE BUT MODERN CSS (inside head) ==== -->
+    <style>
+
+        /*header*/
+* {
+  margin: 0;
+  padding: 0;
+}
+body {
+  font-family: sans-serif;
+
+}
+header {
+ background:rgb(155, 25, 25);
+}
+.navbar {
+  display: flex;
+  justify-content:space-between;
+  align-items: center;
+  padding: 15px 30px;
+
+}
+.logo { 
+   color:rgb(255, 255, 255);
+   font-size: 40px;
+   font-weight: 700;
+}
+.nav-links {
+  list-style: none;
+ 
+  display: flex;
+  gap: 15px;
+}
+
+.nav-links a {
+  text-decoration: none;
+   color: rgb(255, 242, 218);
+  font-weight: bolder;
+
+}
+.nav-links a:hover{
+  color: rgb(191, 191, 191);
+}
+
+footer {
+  background:rgb(155, 25, 25);
+  color:white;
+  text-align: center;
+  padding: 10px;
+  font-size: 15px;
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+}
+       /*body*/
+        body {
+            background:  antiquewhite;
+            font-family: Arial, Helvetica, sans-serif;
+            margin: 0;
+            padding: 0px;
+        }
+
+        .container {
+            max-width: 500px;
+            background: rgb(223, 240, 137);
+            padding: 25px;
+            margin: auto;
+            border-radius: 12px;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.1);
+            margin-top: 20px;
+        }
+
+        h1 {
+            text-align: center;
+            color: #333;
+            margin-bottom: 25px;
+        }
+
+        label {
+            font-weight: bold;
+            display: block;
+            margin: 12px 0 5px;
+        }
+
+        select, input[type="date"] {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            font-size: 14px;
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            background: rgb(33, 237, 50);
+            border: none;
+            border-radius: 6px;
+            color: #fff;
+            font-size: 16px;
+            margin-top: 20px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #005fcc;
+        }
+
+        .result-box {
+            margin-top: 25px;
+            padding: 20px;
+            border-radius: 10px;
+            display: none;
+        }
+
+        .safe { background: #d4edda; color: #155724; }
+        .warn { background: #fff3cd; color: #856404; }
+        .danger { background: #f8d7da; color: #721c24; }
+
+        .title {
+            font-size: 18px;
+            font-weight: bold;
+            margin-bottom: 12px;
+        }
+        span{
+            color: yellow;
+        }
+    </style>
+</head>
+
+<body>
+
+
+    <header>
+<nav class="navbar">
+      <div class="logo"> NUTRI<span>STORE</span></div>
+      <ul class="nav-links" >
+
+        <li><a href="home page.html">Home</a></li>
+        <li><a href="Preservation process.html"> Preservation</a></li>
+        <li><a href="Nutrition.html">Nutrition</a></li>
+        <li><a href="Survey.html">Shelf-Life</a></li>
+        <li><a href="form.html">Survey</a></li>
+      </ul>
+</nav>
+</header>
+
+    <div class="container">
+        <h1>🥫 Shelf-Life Predictor</h1>
+
+        <label>Food Category</label>
+        <select id="food">
+            <option value="milk">Milk</option>
+            <option value="meat">Meat</option>
+            <option value="fish">Fish</option>
+            <option value="fruit">Fruit</option>
+            <option value="vegetable">Vegetable</option>
+            <option value="bread">Bread</option>
+            <option value="egg">Egg</option>
+            <option value="rice">Cooked Rice</option>
+        </select>
+
+        <label>Storage Method</label>
+        <select id="storage">
+            <option value="room">Room Temperature</option>
+            <option value="fridge">Refrigerated</option>
+            <option value="frozen">Frozen</option>
+        </select>
+
+        <label>Purchase / Cook Date</label>
+        <input type="date" id="date">
+
+        <button onclick="predict()">Predict Shelf Life</button>
+
+        <!-- RESULT BOX -->
+        <div id="result" class="result-box">
+            <div class="title">Result</div>
+            <p id="expiry"></p>
+            <p id="daysLeft"></p>
+            <p id="suggestion"></p>
+        </div>
+    </div>
+
+    <!-- ==== JAVASCRIPT ==== -->
+    <script>
+        // Base shelf-life data (in days)
+        const data = {
+            milk:     { room: 1, fridge: 7, frozen: 90 },
+            meat:     { room: 1, fridge: 2, frozen: 365 },
+            fish:     { room: 1, fridge: 2, frozen: 180 },
+            fruit:    { room: 5, fridge: 10, frozen: 90 },
+            vegetable:{ room: 5, fridge: 10, frozen: 180 },
+            bread:    { room: 4, fridge: 7, frozen: 30 },
+            egg:      { room: 7, fridge: 21, frozen: 365 },
+            rice:     { room: 1, fridge: 3, frozen: 30 }
+        };
+
+        function predict() {
+            const food = document.getElementById("food").value;
+            const storage = document.getElementById("storage").value;
+            const dateInput = document.getElementById("date").value;
+
+            if (!dateInput) {
+                alert("Please select a date.");
+                return;
+            }
+
+            let baseDays = data[food][storage];
+
+            // Calculate expiry date
+            let purchaseDate = new Date(dateInput);
+            let expiryDate = new Date(purchaseDate);
+            expiryDate.setDate(purchaseDate.getDate() + baseDays);
+
+            // Days left
+            let today = new Date();
+            let diffTime = expiryDate - today;
+            let diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
+
+            // Determine status color
+            let box = document.getElementById("result");
+            box.style.display = "block";
+
+            if (diffDays > 3) {
+                box.className = "result-box safe";
+            } else if (diffDays >= 1) {
+                box.className = "result-box warn";
+            } else {
+                box.className = "result-box danger";
+            }
+
+            // Output text
+            document.getElementById("expiry").innerHTML =
+                "🗓️ Estimated Expiry Date: <b>" + expiryDate.toDateString() + "</b>";
+
+            document.getElementById("daysLeft").innerHTML =
+                "⏳ Days Left: <b>" + diffDays + "</b>";
+
+            // Simple suggestions
+            let suggestionText = "";
+            if (storage === "room") suggestionText = "Tip: Keep away from heat and sunlight.";
+            if (storage === "fridge") suggestionText = "Tip: Store below 4°C for best results.";
+            if (storage === "frozen") suggestionText = "Tip: Freezing greatly extends shelf life.";
+
+            document.getElementById("suggestion").innerHTML = "💡 " + suggestionText;
+        }
+    </script>
+
+
+
+
+<footer>
+    <p> CSM Project | Designed by sourav, rony, farha, salman </p>
+  </footer>
+
+
+</body>
+</html>

@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+
+<head>
+
+    <title>Nutrition</title>
+
+<style>
+
+* {
+  margin: 0;
+  padding: 0;
+}
+body{
+    background-color: antiquewhite;
+}
+header {
+ background:rgb(155, 25, 25);
+ 
+}
+.navbar {
+  display: flex;
+  justify-content:space-between;
+  align-items: center;
+  padding: 15px 30px;
+  font-family: sans-serif;
+
+}
+.logo { 
+   color:rgb(255, 255, 255);
+   font-size: 40px;
+   font-weight: 700;
+}
+.nav-links {
+  list-style: none;
+ 
+  display: flex;
+  gap: 15px;
+}
+
+.nav-links a {
+  text-decoration: none;
+   color: rgb(255, 242, 218);
+  font-weight: bolder;
+
+}
+.nav-links a:hover{
+  color: rgb(191, 191, 191);
+}
+
+footer {
+  background:rgb(155, 25, 25);
+  color:white;
+  text-align: center;
+  padding: 10px;
+  font-size: 15px;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+}
+.firstline{
+  text-align: center;
+  padding: 20px;
+}
+
+
+/* select section */
+.meal-section {
+  padding-left: 80px;
+  display:flex;
+  justify-content: center;
+  margin: 30px;
+}
+
+/*output section*/
+
+.meal-container {
+  max-width: 1000px;
+  width: 80%;
+  text-align: center;
+  margin:auto;
+  margin-bottom: 30px;
+  min-height: 48vh;
+  
+}
+
+.meal-container h2 {
+  color: #356600;
+  font-size: 2rem;
+  margin-bottom: 10px;
+  
+}
+
+.meal-container span {
+  color: #ff9800;
+
+}
+
+.meal-container p {
+  color: #666;
+  margin-bottom: 30px;
+  
+}
+
+.nutrient{
+    background-color:rgb(25, 241, 130);
+    padding: 10px;
+    margin: 15px;
+    border: none;
+    border-radius: 10px;
+    font-weight: 700;
+    text-align: center;
+    
+}
+.nutrient:hover{
+    background-color: yellow;
+    border: solid black;
+}
+span{
+  color: yellow;
+}
+
+
+ .info {
+      display:grid;
+      align-items: center;
+      justify-content: center;
+      gap: 20px;
+      padding: 20px;
+      background-color: #f0f0f0;
+      margin-top: 10px;
+      
+    }
+    .image {
+      max-width: 400px;
+      max-height: 400px;
+      border-radius: 10px;
+    }
+    .text {
+      max-width: 300px;
+      font-family: Arial, sans-serif;
+      font-size: 18px;
+      text-align: center;
+      text-align: left;
+    }
+    .mainline{
+      color: #ff9800;
+     font-family:Arial, Helvetica, sans-serif;
+     text-align: left;
+     
+    }
+
+</style>
+
+
+</head>
+
+<body>
+
+<header>
+<nav class="navbar">
+      <div class="logo">NUTRI<span>STORE</span></div>
+      <ul class="nav-links">
+
+        <li><a href="home page.html">Home</a></li>
+        <li><a href="Preservation process.html"> Preservation</a></li>
+        <li><a href="Nutrition.html">Nutrition</a></li>
+        <li><a href="Survey.html">Shelf-Life</a></li>
+        <li><a href="form.html">Survey</a></li>
+      </ul>
+</nav>
+</header>
+
+
+
+<h2 class="firstline">Explore the importance of Nutrients</h2>
+ 
+
+
+
+
+
+  <section class="meal-section">
+   <div class="nutrient" onclick="showInfo('carbohydrate')">Carbohydrate</div>
+   <div class="nutrient" onclick="showInfo('protein')">Protein</div>
+   <div class="nutrient" onclick="showInfo('lipid')">Lipid</div>
+   <div class="nutrient" onclick="showInfo('vitamin')">Vitamin</div>
+   <div class="nutrient" onclick="showInfo('minerals')">Minerals</div>
+   <div class="nutrient" onclick="showInfo('water')">Water</div>
+
+  </section>
+
+  <div class="meal-container">
+
+  <div id="carbohydrate" class="info" style="display:none"> <img src="C:\Users\Sourav\OneDrive\Desktop\project\images\carbohydrate.jpg">
+    <div class="text"> 
+       <div class="mainline"><b>Carbohydrates Importance:</b> </div><br>
+
+     * Main source of energy <br>
+     * 4 kcal per gram<br>
+
+     * Helps brain and muscles work properly<br><br>
+
+      <div class="mainline"><b>Deficiency Causes:</b></div><br>
+
+     * Fatigue<br>
+
+     * Weakness<br>
+
+      Low blood sugar (Hypoglycemia)
+    </div>
+
+  </div>
+  <div id="protein" class="info" style="display:none"><img src="C:\Users\Sourav\OneDrive\Desktop\project\images\protein.jpg" width="400px">
+    <div class="text"> 
+     <div class="mainline"><b>Protein Importance:</b> </div><br>
+        Builds and repairs body tissues
+
+         Important for muscles, skin, hair, enzymes, and hormones
+
+         Helps in immunity
+
+     <div class="mainline"><b>Deficiency Causes:</b></div><br>
+
+        Kwashiorkor
+
+        Muscle wasting
+
+       Slow growth in children
+
+       Weak immunity
+
+    </div>
+  </div>
+
+  <div id="lipid" class="info" style="display:none"><img src="C:\Users\Sourav\OneDrive\Desktop\project\images\lipid.jpg">
+    <div class="text"> 
+      <div class="mainline"><b>lipid Importance:</b> </div><br>
+      Provides energy
+
+      Supports brain function
+
+      Helps absorb vitamins A, D, E, K
+
+      Protects organs
+
+     <div class="mainline"><b>Deficiency Causes:</b></div><br>
+
+      Dry skin
+
+      Hormonal imbalance
+
+      Vitamin deficiencies
+
+      Weak immunity
+   </div>
+  </div>
+
+  <div id="vitamin" class="info" style="display:none"><img src="C:\Users\Sourav\OneDrive\Desktop\project\images\vitamins.jpg">
+   <div class="text"> 
+   
+    <div class="mainline"><b>vitamins Importance:</b> </div><br>
+       Vitamin A
+       Importance: Vision, skin health, immunity
+       Deficiency: Night blindness, dry eyes
+
+Vitamin B Complex
+Importance: Energy production, nerve function
+Deficiency:
+
+B1 → Beriberi
+
+B2 → Cracked lips, skin issues
+
+B3 → Pellagra
+
+B12 → Anemia, nerve damage
+
+Vitamin C
+Importance: Immunity, healing wounds
+Deficiency: Scurvy (bleeding gums, weakness)
+
+Vitamin D
+Importance: Bone strength
+Deficiency: Rickets (children), Osteomalacia (adults)
+
+Vitamin E
+Importance: Antioxidant, protects cells
+Deficiency: Nerve and muscle issues
+
+Vitamin K
+Importance: Blood clotting
+
+ <div class="mainline"><b>Deficiency Causes:</b></div><br>
+ Excessive bleeding
+
+  </div>
+</div>
+
+  <div id="minerals" class="info" style="display:none"><img src="C:\Users\Sourav\OneDrive\Desktop\project\images\minerals.jpg">
+   <div class="text"> 
+    <div class="mainline"><b>Calcium</b></div> <br>
+    Importance: Strong bones and teeth, muscle function <br>
+    Deficiency: Osteoporosis, muscle cramps <br><br>
+
+    <div class="mainline"><b>Iron</b></div> <br>
+    Importance: Makes hemoglobin, carries oxygen <br>
+    Deficiency: Anemia, fatigue, pale skin <br><br>
+
+    <div class="mainline"><b>Iodine</b></div> <br>
+    Importance: Thyroid hormones <br>
+    Deficiency: Goiter, low IQ in children <br><br>
+
+    <div class="mainline"><b>Zinc</b></div> <br>
+    Importance: Immunity, wound healing <br>
+    Deficiency: Hair loss, poor growth, weak immunity <br><br>
+
+     </div>
+ </div>
+
+  <div id="water" class="info" style="display:none"><img src="C:\Users\Sourav\OneDrive\Desktop\project\images\water.jpg">
+   <div class="text"> 
+     Importance:<br> Hydration, digestion, temperature control, removes waste <br><br>
+     Deficiency:<br> Dehydration, dizziness, kidney problems
+   </div>
+  </div>
+
+</div>
+
+
+  <script>
+   
+
+    function showInfo(id) {
+      // Hide all info boxes
+      const allInfos = document.querySelectorAll('.info');
+      allInfos.forEach(info => {
+        info.style.display = 'none';
+      });
+
+      // Show the selected one
+      const selected = document.getElementById(id);
+      if (selected) {
+        selected.style.display = 'flex';
+      }
+    }
+   
+
+  </script>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<footer>
+    <p> CSM Project | Designed by sourav, rony, farha, salman </p>
+  </footer>
+    
+</body>
+</html>
+
